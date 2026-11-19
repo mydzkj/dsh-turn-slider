@@ -8,6 +8,25 @@ Short name: **Turn Slider**. Open-source product name: **DSH Turn Slider**. Repo
 
 A slim, magnetic rail for the DeepSeek Harness conversation: one colored tick per turn, a draggable magnifier that shows and jumps to a turn number, a delayed preview of both speakers, keyboard navigation and a short tech tick for every crossing.
 
+## Install
+
+DSH installs this plugin from a **local bundle directory**; **Plugins → Add plugin** does not accept a GitHub URL directly.
+
+### Test a GitHub release
+
+1. Download the plugin ZIP from [Releases](https://github.com/mydzkj/dsh-turn-slider/releases/latest).
+2. Extract it to a local folder.
+3. In DSH, open **Plugins → Add plugin** and choose that folder.
+4. Refresh DSH; restart it if the client module is still cached.
+
+To remove it, use **Plugins** and uninstall the `DSH Turn Slider` row.
+
+### Local development
+
+Clone the repository or use a local checkout, then add that directory with **Plugins → Add plugin**. After editing `client.js` or other client files, refresh DSH; restart if the old module remains cached.
+
+> Do not paste the repository or release page URL into Add plugin; it expects a local directory. The GitHub release ZIP/source download is only the transport.
+
 ## Use
 
 - Click a tick to jump to that turn.
