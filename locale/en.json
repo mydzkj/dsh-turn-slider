@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Turn Preview Slider",
+    "description": "A slim magnetic rail on the conversation's edge: colored evenly spaced turn ticks that adapt above ~60 turns, a draggable magnifier that shows the turn number (display-only), a 0.75 s hover preview of both speakers, arrow/PageUp/PageDown jumps, tech ticks and a custom WAV/MP3 tick. The preview stays fixed (drag its header) with a 6-digit hex background, default #757575. The gear shows/hides a 4 px start-marker dot per turn (default shown), changes side, sound, preview background and labels, and sets Turn memory (Keep/Clear, default Clear) to restore each session's turn and scroll the transcript back to it after switching or restarting. The preview's −/+ sets text size. Dock auto (right, or left when DSH's native turn rail is visible); the bundle can be removed on the Plugins page.",
+    "detail": "docs/DETAIL.md"
+  }
+}
