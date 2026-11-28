@@ -93,19 +93,21 @@
   <g font-family="Microsoft YaHei, Segoe UI, sans-serif">
     <rect x="282" y="96" width="2" height="43" rx="1" fill="#F07C8C"/>
     <text x="292" y="107" fill="#F07C8C" font-size="10" font-weight="800" letter-spacing="0.4">You</text>
-    <text x="320" y="107" fill="#EAEAEA" fill-opacity="0.78" font-size="8.5">(2026-11-19)</text>
+    <text x="320" y="107" fill="#EAEAEA" fill-opacity="0.78" font-size="8.5">(2026-11-19 09:30)</text>
     <path d="M292 120H552" stroke="#F2F2F2" stroke-opacity="0.92" stroke-width="5" stroke-linecap="round"/>
     <path d="M292 133H508" stroke="#F2F2F2" stroke-opacity="0.78" stroke-width="5" stroke-linecap="round"/>
 
     <rect x="282" y="150" width="2" height="52" rx="1" fill="#5FBF8A"/>
     <text x="292" y="161" fill="#5FBF8A" font-size="10" font-weight="800" letter-spacing="0.4">DSH</text>
-    <text x="322" y="161" fill="#EAEAEA" fill-opacity="0.78" font-size="8.5">(2026-11-19)</text>
+    <text x="322" y="161" fill="#EAEAEA" fill-opacity="0.78" font-size="8.5">(2026-11-19 09:31)</text>
     <path d="M292 174H548" stroke="#F2F2F2" stroke-opacity="0.92" stroke-width="5" stroke-linecap="round"/>
     <path d="M292 187H528" stroke="#F2F2F2" stroke-opacity="0.82" stroke-width="5" stroke-linecap="round"/>
     <path d="M292 200H480" stroke="#F2F2F2" stroke-opacity="0.62" stroke-width="5" stroke-linecap="round"/>
   </g>
 
-  <text x="282" y="226" fill="#FFFFFF" fill-opacity="0.72" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="8.5">Sound: default   Start marker: shown   Turn memory: clear</text>
+  <text x="282" y="226" fill="#FFFFFF" fill-opacity="0.72" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="8.5">Sound: default</text>
+  <text x="357" y="226" fill="#FFFFFF" fill-opacity="0.72" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="8.5">Start marker: shown</text>
+  <text x="453" y="226" fill="#FFFFFF" fill-opacity="0.72" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="8.5">Turn memory: clear</text>
 
   <rect x="270" y="52" width="320" height="188" rx="14" stroke="#3FA9F5" stroke-opacity="0.22"/>
 </svg>

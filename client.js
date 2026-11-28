@@ -652,8 +652,8 @@ window.__ModuleLoader__.load({
       const previewTiming = previewItem === undefined ? undefined : turnTimings?.get(previewItem.turn)
       const previewStartTime = previewTiming?.startTime
       const previewEndTime = previewTiming?.endTime ?? previewStartTime
-      const previewUserDate = formatLocalDate(previewStartTime)
-      const previewAgentDate = formatLocalDate(previewEndTime)
+      const previewUserDate = formatLocalDateTime(previewStartTime)
+      const previewAgentDate = formatLocalDateTime(previewEndTime)
       const previewUserDateTitle = formatLocalDateTime(previewStartTime)
       const previewAgentDateTitle = formatLocalDateTime(previewEndTime)
       const sessionKey = String(sessionId)
