@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">轮次预览滑杆</title>
+  <desc id="desc">纤细的彩色轮次滑杆配放大镜，右侧是双人预览浮窗：顶部中央有红色图钉，每位说话人后跟本地日期。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1220"/>
+      <stop offset="0.55" stop-color="#111B2E"/>
+      <stop offset="1" stop-color="#0A1626"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="40" y1="20" x2="600" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17253B"/>
+      <stop offset="1" stop-color="#0E1929"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="216" y1="132" x2="260" y2="174" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC56E"/>
+      <stop offset="1" stop-color="#E8892F"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#C6C6C6"/>
+      <stop offset="0.18" stop-color="#B6B6B6"/>
+      <stop offset="0.5" stop-color="#8E8E8E"/>
+      <stop offset="1" stop-color="#6B6B6B"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+    <clipPath id="panelClip"><rect x="24" y="20" width="592" height="260" rx="18"/></clipPath>
+  </defs>
+
+  <rect width="640" height="300" fill="url(#bg)"/>
+  <circle cx="300" cy="120" r="150" fill="#2D8FE0" fill-opacity="0.05"/>
+
+  <g clip-path="url(#panelClip)">
+    <rect x="24" y="20" width="592" height="260" rx="18" fill="url(#panel)"/>
+    <path d="M50 64H196" stroke="#2B3D57" stroke-width="8" stroke-linecap="round"/>
+    <path d="M50 82H172" stroke="#24354D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M50 104H204" stroke="#24354D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M50 122H186" stroke="#24354D" stroke-width="6" stroke-linecap="round"/>
+    <rect x="48" y="146" width="156" height="54" rx="10" fill="#1A2A41"/>
+    <path d="M62 163H182" stroke="#31445F" stroke-width="5" stroke-linecap="round"/>
+    <path d="M62 179H148" stroke="#31445F" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50 222H190" stroke="#24354D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M50 240H160" stroke="#1F3047" stroke-width="6" stroke-linecap="round"/>
+    <rect x="24" y="20" width="592" height="260" rx="18" fill="#0B1220" fill-opacity="0.12"/>
+  </g>
+
+  <!-- magnetic rail -->
+  <path d="M238 52V252" stroke="#7C8DA6" stroke-opacity="0.28" stroke-width="2"/>
+  <path d="M238 52V84" stroke="#B23A4C" stroke-opacity="0.6" stroke-width="2"/>
+  <rect x="224" y="62" width="20" height="4" rx="2" fill="#B23A4C"/>
+  <rect x="226" y="84" width="18" height="4" rx="2" fill="#3FA9F5"/>
+  <rect x="222" y="106" width="24" height="4" rx="2" fill="#5FBF8A"/>
+  <rect x="218" y="128" width="28" height="5" rx="2.5" fill="#F09A3E"/>
+  <rect x="226" y="154" width="18" height="4" rx="2" fill="#C3CBD8"/>
+  <rect x="224" y="176" width="20" height="4" rx="2" fill="#B23A4C"/>
+  <rect x="226" y="198" width="18" height="4" rx="2" fill="#3FA9F5"/>
+  <rect x="224" y="220" width="20" height="4" rx="2" fill="#5FBF8A"/>
+  <rect x="224" y="242" width="20" height="4" rx="2" fill="#C3CBD8"/>
+
+  <!-- current-turn lens -->
+  <rect x="216" y="132" width="44" height="42" rx="21" fill="url(#lens)" stroke="#FFE0B0" stroke-opacity="0.7"/>
+  <path d="M226 138L238 132L250 138" stroke="#FFF1D6" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="238" y="158" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="0.5">42</text>
+
+  <!-- preview card -->
+  <g filter="url(#cardShadow)">
+    <rect x="270" y="52" width="320" height="188" rx="14" fill="#757575" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <path d="M270 98H590" stroke="#FFFFFF" stroke-opacity="0.13"/>
+    <path d="M270 210H590" stroke="#FFFFFF" stroke-opacity="0.13"/>
+  </g>
+  <path d="M284 52H576A14 14 0 0 1 590 66V84H270V66A14 14 0 0 1 284 52Z" fill="#858585"/>
+  <path d="M270 84H590" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <circle cx="283" cy="68" r="4" fill="#F09A3E"/>
+
+  <text x="294" y="72" fill="#FFFFFF" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" font-weight="800" letter-spacing="0.6">第 42 轮</text>
+
+  <image x="422" y="57" width="16" height="22" href="data:image/png;base64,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" />
+
+  <g font-family="Microsoft YaHei, Segoe UI, sans-serif" fill="#FFFFFF">
+    <rect x="506" y="60" width="18" height="16" rx="5" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="515" y="72" text-anchor="middle" font-size="11" fill="#FFFFFF">−</text>
+    <text x="536" y="72" text-anchor="middle" font-size="8" fill="#FFFFFF" fill-opacity="0.85">11</text>
+    <rect x="548" y="60" width="18" height="16" rx="5" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="557" y="72" text-anchor="middle" font-size="11" fill="#FFFFFF">+</text>
+    <rect x="570" y="60" width="18" height="16" rx="5" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <text x="579" y="72" text-anchor="middle" font-size="11" fill="#FFFFFF">♪</text>
+  </g>
+
+  <!-- two speaker sections -->
+  <g font-family="Microsoft YaHei, Segoe UI, sans-serif">
+    <rect x="282" y="96" width="2" height="43" rx="1" fill="#F07C8C"/>
+    <text x="292" y="107" fill="#F07C8C" font-size="10" font-weight="800" letter-spacing="0.4">你</text>
+    <text x="312" y="107" fill="#EAEAEA" fill-opacity="0.78" font-size="8.5">(2026-11-19)</text>
+    <path d="M292 120H552" stroke="#F2F2F2" stroke-opacity="0.92" stroke-width="5" stroke-linecap="round"/>
+    <path d="M292 133H508" stroke="#F2F2F2" stroke-opacity="0.78" stroke-width="5" stroke-linecap="round"/>
+
+    <rect x="282" y="150" width="2" height="52" rx="1" fill="#5FBF8A"/>
+    <text x="292" y="161" fill="#5FBF8A" font-size="10" font-weight="800" letter-spacing="0.4">DSH</text>
+    <text x="322" y="161" fill="#EAEAEA" fill-opacity="0.78" font-size="8.5">(2026-11-19)</text>
+    <path d="M292 174H548" stroke="#F2F2F2" stroke-opacity="0.92" stroke-width="5" stroke-linecap="round"/>
+    <path d="M292 187H528" stroke="#F2F2F2" stroke-opacity="0.82" stroke-width="5" stroke-linecap="round"/>
+    <path d="M292 200H480" stroke="#F2F2F2" stroke-opacity="0.62" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <text x="282" y="226" fill="#FFFFFF" fill-opacity="0.72" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="8.5">滑杆声效：默认    起始浮标：显示    轮次记忆：清空</text>
+
+  <rect x="270" y="52" width="320" height="188" rx="14" stroke="#3FA9F5" stroke-opacity="0.22"/>
+</svg>
