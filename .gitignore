@@ -4,3 +4,15 @@ Thumbs.db
 *.log
 *.zip
 release/
+
+# 发布凭据与隐私文件：绝不入库、绝不打包进 release ZIP
+.gh-token
+*.token
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*
+desktop.ini

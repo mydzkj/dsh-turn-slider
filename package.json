@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "author": "QingGuo Li (mydzkj)",
+  "author": "擎果Li (mydzkj)",
   "type": "module",
   "description": "Unofficial community plugin: Turn Preview Slider with magnifier and previews for DeepSeek Harness conversations.",
   "repository": {
