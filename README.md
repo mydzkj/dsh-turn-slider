@@ -1,4 +1,6 @@
-# 轮次预览滑杆（Turn Preview Slider）
+**English** | [中文](README.zh.md)
+
+# Turn Preview Slider (轮次预览滑杆)
 
 > **Unofficial community plugin.** This project is developed independently and is not affiliated with, endorsed by, or sponsored by DeepSeek. “DeepSeek” and “DSH” are used only to describe compatibility.
 >
@@ -26,6 +28,11 @@ To remove it, use **Plugins** and uninstall the `DSH Turn Slider` row.
 Clone the repository or use a local checkout, then add that directory with **Plugins → Add plugin**. After editing `client.js` or other client files, refresh DSH; restart if the old module remains cached.
 
 > Do not paste the repository or release page URL into Add plugin; it expects a local directory. The GitHub release ZIP/source download is only the transport.
+
+### Documentation
+
+- Chinese manual: [PDF](docs/轮次预览滑杆插件说明.pdf) · [Word](docs/轮次预览滑杆插件说明.docx)
+- Full Chinese README: [README.zh.md](README.zh.md)
 
 ## Use
 
