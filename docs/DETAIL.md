@@ -1,1 +1,1 @@
-![A slim colored turn rail with a magnifier lens and a floating two-speaker preview card labeled Turn 42, You and DSH with local dates, and a red pushpin at the top center](preview.svg)
+![A slim colored turn rail with a blue magnifier lens, beside a pinned two-speaker preview card labeled Turn 42, You and DSH with local date and time; the header shows a red pushpin, a search button, and dimmed previous/next result buttons before the font and sound controls](preview.svg)
