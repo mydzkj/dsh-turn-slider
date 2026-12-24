@@ -1,11 +1,14 @@
 {
   "name": "dsh-turn-slider",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "license": "MIT",
   "author": "擎果Li (mydzkj)",
   "type": "module",
   "description": "Unofficial community plugin: Turn Preview Slider with magnifier and previews for DeepSeek Harness conversations.",
+  "engines": {
+    "dsh": "^0.4.0-alpha.1"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mydzkj/dsh-turn-slider.git"

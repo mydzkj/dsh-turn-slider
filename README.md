@@ -10,6 +10,8 @@ Short name: **Turn Slider**. Open-source product name: **DSH Turn Slider**. Repo
 
 A slim, magnetic rail for the DeepSeek Harness conversation: one colored tick per turn, a draggable magnifier that shows and jumps to a turn number, a delayed preview of both speakers, keyboard navigation and a short tech tick for every crossing.
 
+Compatibility: DSH `^0.4.0-alpha.1` (0.4.0-alpha.1 and later compatible 0.4.x releases).
+
 ## Install
 
 DSH installs this plugin from a **local bundle directory**; **Plugins → Add plugin** does not accept a GitHub URL directly.

@@ -630,7 +630,7 @@ window.__ModuleLoader__.load({
 
       const outline = useProjection('turnOutline')
       const loaded = useChat(snapshot => snapshot.navigation.items())
-      const turnTimings = useChat(snapshot => snapshot.legacy.turnTimings)
+      const timelineTurns = useChat(snapshot => snapshot.timeline.turns)
       const turns = useMemo(() => mergeTurns(outline, loaded), [outline, loaded])
       const turnCount = turns.length
       const latestTurn = turnCount > 0 ? turns[turnCount - 1].turn : null
@@ -649,9 +649,9 @@ window.__ModuleLoader__.load({
       const previewItem = previewTurn === null
         ? undefined
         : turns.find(item => item.turn === previewTurn)
-      const previewTiming = previewItem === undefined ? undefined : turnTimings?.get(previewItem.turn)
-      const previewStartTime = previewTiming?.startTime
-      const previewEndTime = previewTiming?.endTime ?? previewStartTime
+      const previewLocation = previewItem === undefined ? undefined : timelineTurns?.get(previewItem.turn)
+      const previewStartTime = previewLocation?.start?.time
+      const previewEndTime = previewLocation?.end?.time ?? previewStartTime
       const previewUserDate = formatLocalDateTime(previewStartTime)
       const previewAgentDate = formatLocalDateTime(previewEndTime)
       const previewUserDateTitle = formatLocalDateTime(previewStartTime)
