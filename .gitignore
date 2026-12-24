@@ -5,6 +5,9 @@ Thumbs.db
 *.zip
 release/
 
+# 仅本机的开发协作状态（上次同步基线与待同步清单）：不同步到 GitHub，也不进 Release
+AGENTS.local.md
+
 # 发布凭据与隐私文件：绝不入库、绝不打包进 release ZIP
 .gh-token
 *.token

@@ -10,6 +10,7 @@ window.__ModuleLoader__.load({
 
     const SETTINGS_KEY = 'dsh.turn-scrubber.settings.v1'
     const TURN_MEMORY_KEY = 'dsh.turn-scrubber.turn-memory.v1'
+    const SEARCH_HISTORY_KEY = 'dsh.turn-scrubber.search-history.v1'
     const HINT_KEY = 'dsh.turn-scrubber.hint.v1'
     const MAX_BASE_TICKS = 48
     const DENSE_THRESHOLD = 60
@@ -17,9 +18,13 @@ window.__ModuleLoader__.load({
     const FONT_MIN = 9
     const FONT_MAX = 36
     const FONT_DEFAULT = 12
-    const HOVER_DELAY = 750
+    const HOVER_DELAY = 275
     const SOUND_LIMIT = 20 * 1024
     const SOUND_PLAY_LIMIT = 2000
+    const SEARCH_CARD_MIN_HEIGHT = 220
+    const SEARCH_CARD_MAX_HEIGHT = 460
+    const SEARCH_LINE_UNITS = 23.5
+    const MAX_SEARCH_HISTORY = 12
 
     /** Five-colour cycle: garnet, electric blue, warm green, amber, silver. */
     const PALETTE = [
@@ -40,10 +45,32 @@ window.__ModuleLoader__.load({
         'rail.enable': 'Resume Turn Preview Slider',
         'rail.pause': 'Pause Turn Preview Slider',
         'rail.settings': 'Turn Preview Slider settings',
+        'search.find': 'Find in this conversation',
+        'search.exit': 'Click to exit search',
+        'search.title': 'Search this conversation',
+        'search.input': 'Search this conversation',
+        'search.placeholder': 'Search this conversation…',
+        'search.exact': 'Exact',
+        'search.fuzzy': 'Fuzzy',
+        'search.mode': 'Search mode',
+        'search.exactHint': 'Exact phrase, case-insensitive',
+        'search.fuzzyHint': 'Fuzzy: matched characters in order, case-insensitive',
+        'search.previous': 'Previous match',
+        'search.next': 'Next match',
+        'search.position': '{current} / {total}',
+        'search.emptyHint': 'Type to search. Results start from the most recent turn.',
+        'search.noResults': 'No matches',
+        'search.contextFind': 'Find',
+        'search.jump': 'Jump',
+        'search.jumpHint': 'Jump to this result’s turn and highlight it in the conversation',
+        'search.clearHistory': 'Clear memory',
+        'search.removeHistory': 'Remove this search history entry',
+        'search.historyLabel': 'Recent searches',
+        'search.historyClearedSession': 'Cleared search memory for this conversation.',
         'rail.lens': 'Drag the number area to scrub',
         'rail.bottomHint': 'Hold 1.2 s at the latest turn to show its very end',
         'rail.toBottom': 'Jump to the end of the latest turn',
-        'rail.hint': 'Drag to jump · hold 0.75 s to preview · arrows/PageUp/PageDown',
+        'rail.hint': 'Drag to jump · hold 0.275 s to preview · arrows/PageUp/PageDown',
         'rail.turn': 'Turn {turn}',
         'preview.user': 'You',
         'preview.agent': 'DSH',
@@ -83,6 +110,13 @@ window.__ModuleLoader__.load({
         'settings.pinReset': 'Reset all',
         'settings.pinResetHint': 'Hold 1.2 s to reset all preview windows to auto-hide',
         'settings.pinResetDone': 'All preview windows reset to auto-hide',
+        'settings.searchHistory': 'Search history',
+        'settings.rememberSearch': 'Remember',
+        'settings.clearSearch': 'Clear',
+        'settings.searchHistoryRememberHint': 'Remember the 12 most recent searches',
+        'settings.searchHistoryClearHint': 'Hold 1.2 s to clear search history',
+        'settings.searchHistoryCleared': 'Search history cleared. New searches will not be remembered.',
+        'settings.searchHistoryEnabled': 'Search history memory enabled.',
         'settings.remove': 'Uninstall…',
         'settings.removeHint': 'Opens the Plugins page; remove "Turn Preview Slider" there.',
         'settings.close': 'Close',
@@ -100,10 +134,32 @@ window.__ModuleLoader__.load({
         'rail.enable': '启用轮次预览滑杆',
         'rail.pause': '暂停轮次预览滑杆',
         'rail.settings': '轮次预览滑杆设置',
+        'search.find': '在本会话中查找',
+        'search.exit': '点击按钮退出查找',
+        'search.title': '查找本会话',
+        'search.input': '查找本会话内容',
+        'search.placeholder': '输入关键词查找本会话内容…',
+        'search.exact': '精确',
+        'search.fuzzy': '模糊',
+        'search.mode': '查找方式',
+        'search.exactHint': '精确查找：连续短语，字母不区分大小写',
+        'search.fuzzyHint': '模糊查找：按顺序匹配字符，字母不区分大小写',
+        'search.previous': '上一个结果',
+        'search.next': '下一个结果',
+        'search.position': '{current} / {total}',
+        'search.emptyHint': '输入关键词开始查找，结果从最近轮次开始显示。',
+        'search.noResults': '没有找到匹配内容',
+        'search.contextFind': '查找',
+        'search.jump': '跳转',
+        'search.jumpHint': '跳转到该结果所在轮次并在对话中高亮',
+        'search.clearHistory': '清空记忆',
+        'search.removeHistory': '删除这条查找记忆',
+        'search.historyLabel': '最近查找',
+        'search.historyClearedSession': '已清空本会话的查找记忆。',
         'rail.lens': '拖动数字区域定位',
         'rail.bottomHint': '在最新轮次处按住 1.2 秒，查看该轮最末内容',
         'rail.toBottom': '到最新轮次末尾',
-        'rail.hint': '拖动直达 · 悬停0.75秒预览 · 方向键/翻页键翻查',
+        'rail.hint': '拖动直达 · 悬停 0.275 秒预览 · 方向键/翻页键翻查',
         'rail.turn': '第 {turn} 轮',
         'preview.user': '你',
         'preview.agent': 'DSH',
@@ -143,6 +199,13 @@ window.__ModuleLoader__.load({
         'settings.pinReset': '全部重置',
         'settings.pinResetHint': '长按 1.2 秒，将所有会话的预览窗恢复为自动隐藏',
         'settings.pinResetDone': '已重置全部预览窗，恢复自动隐藏',
+        'settings.searchHistory': '查找历史',
+        'settings.rememberSearch': '记忆',
+        'settings.clearSearch': '清空',
+        'settings.searchHistoryRememberHint': '记忆最近12次查找',
+        'settings.searchHistoryClearHint': '长按1.2秒清空查找记忆',
+        'settings.searchHistoryCleared': '已清空全部查找记忆；新的查找不再被记忆。',
+        'settings.searchHistoryEnabled': '已开启查找记忆。',
         'settings.remove': '卸载…',
         'settings.removeHint': '会打开「插件」页，请在“轮次预览滑杆”处移除。',
         'settings.close': '关闭',
@@ -158,8 +221,8 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = `
-.ts-wrap, .ts-tab, .ts-preview, .ts-settings, .ts-toast { font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
-.ts-wrap *, .ts-preview *, .ts-settings * { box-sizing: border-box; }
+.ts-wrap, .ts-tab, .ts-preview, .ts-settings, .ts-toast, .ts-search-history { font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+.ts-wrap *, .ts-preview *, .ts-settings *, .ts-search-history * { box-sizing: border-box; }
 .ts-wrap { position: fixed; width: 24px; z-index: 38; pointer-events: none; }
 .ts-track { position: relative; width: 24px; height: 100%; pointer-events: auto; cursor: ns-resize; touch-action: none; user-select: none; outline: none; }
 .ts-track:focus-visible .ts-line { box-shadow: 0 0 0 1px rgba(124,212,255,.75), 0 0 12px rgba(63,169,245,.45); }
@@ -182,7 +245,11 @@ window.__ModuleLoader__.load({
 .ts-lens-num { padding: 0 1px; color: #FFFFFF; font: 700 12px/1 ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.45); letter-spacing: .3px; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; pointer-events: none; }
 .ts-cap, .ts-gear { position: absolute; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 1px solid rgba(148,163,184,.3); background: rgba(13,21,35,.8); color: #C9D6E8; font: 600 11px/1 ui-monospace, monospace; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; opacity: .7; transition: opacity .15s ease, color .15s ease, border-color .15s ease, transform .15s ease; z-index: 4; }
 .ts-cap { top: 0; }
-.ts-gear { bottom: 0; color: #039BE5; }
+.ts-gear { bottom: 0; color: #039BE5; font-size: 15px; }
+.ts-gear.ts-find-toggle { bottom: auto; top: -27px; padding: 0; }
+.ts-gear.on { opacity: 1; color: #7CD4FF; border-color: rgba(124,212,255,.7); }
+.ts-find-icon { display: block; width: 13px; height: 13px; }
+.ts-gear.ts-find-toggle .ts-find-icon { flex: none; width: 16px; height: 16px; }
 .ts-bottom { position: absolute; left: 50%; bottom: 24px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; border: 1px solid rgba(148,163,184,.3); background: rgba(13,21,35,.8); color: #7CD4FF; font: 700 11px/1 ui-monospace, monospace; display: flex; align-items: center; justify-content: center; cursor: pointer; pointer-events: auto; opacity: .75; z-index: 4; transition: opacity .15s ease, color .15s ease, border-color .15s ease, transform .15s ease; }
 .ts-cap:hover, .ts-gear:hover, .ts-bottom:hover { opacity: 1; color: #fff; border-color: rgba(124,212,255,.7); transform: scale(1.08); }
 .ts-cap.busy { animation: ts-pulse .8s ease-in-out infinite; color: #7CD4FF; border-color: #3FA9F5; }
@@ -195,12 +262,19 @@ window.__ModuleLoader__.load({
 .ts-pv-head.dragging { cursor: grabbing; }
 .ts-pv-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 9px var(--g); }
 .ts-pv-title { flex: 1 1 auto; max-width: 110px; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--pv-ink); white-space: nowrap; }
-.ts-pv-pin { position: absolute; left: 50%; top: 50%; z-index: 2; flex: none; width: 20px; height: 22px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: .9; transform: translate(-50%, -50%); transition: opacity .13s ease, transform .13s ease; }
-.ts-pv-pin:hover { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+.ts-pv-pin { flex: none; width: 20px; height: 22px; margin-right: 5px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: .9; transition: opacity .13s ease, transform .13s ease; }
+.ts-pv-pin:hover { opacity: 1; transform: scale(1.06); }
 .ts-pv-pin-img { height: 21px; width: auto; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
 .ts-pv-tools { margin-left: auto; display: flex; align-items: center; gap: 3px; }
 .ts-pv-btn { width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--pv-border); background: rgba(128,128,128,.22); color: var(--pv-ink); font: 700 10px/1 ui-monospace, monospace; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .13s ease, border-color .13s ease; }
 .ts-pv-btn:hover { background: rgba(128,128,128,.34); border-color: var(--c); }
+.ts-pv-btn:disabled { opacity: .3; cursor: default; }
+.ts-pv-btn:disabled:hover { background: rgba(128,128,128,.22); border-color: var(--pv-border); }
+.ts-pv-btn.on { opacity: 1; border-color: var(--c); background: rgba(63,169,245,.24); box-shadow: inset 0 0 0 1px var(--c); }
+.ts-pv-btn.ts-pv-find, .ts-pv-btn.ts-pv-step { padding: 0; }
+.ts-pv-btn.ts-pv-step { font-size: 9px; }
+.ts-pv-btn.ts-pv-step:not(:disabled):hover { color: #039BE5; }
+.ts-pv-tools .ts-pv-btn.ts-pv-minus { margin-left: 9px; }
 .ts-pv-btn.sound { font-size: 13px; font-weight: 400; }
 .ts-pv-btn.sound.muted { opacity: .5; text-decoration: line-through; }
 .ts-pv-size { min-width: 20px; text-align: center; font: 700 9px/1 ui-monospace, monospace; color: var(--pv-muted); font-variant-numeric: tabular-nums; }
@@ -211,6 +285,34 @@ window.__ModuleLoader__.load({
 .ts-pv-date { flex: none; font-size: 9px; font-weight: 500; letter-spacing: 0; color: var(--pv-muted); opacity: .85; }
 .ts-pv-text { margin: 1px 0 0; font-weight: 650; line-height: 1.38; color: var(--pv-ink); white-space: pre-wrap; word-break: break-word; overflow: hidden; max-height: calc(100% - 14px); }
 .ts-pv-text.placeholder { color: var(--pv-muted); font-weight: 500; font-style: italic; }
+.ts-preview.ts-search-card { display: flex; flex-direction: column; width: 320px; }
+.ts-preview.ts-search-card .ts-pv-head, .ts-preview.ts-search-card .ts-pv-foot { flex: none; }
+.ts-search-body { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; padding: 7px 12px 8px; display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
+.ts-sr-input { flex: none; width: 100%; height: 26px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--pv-border); background: var(--pv-head); color: var(--pv-ink); font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.2; outline: none; }
+.ts-sr-input::placeholder { color: var(--pv-muted); opacity: .82; font-weight: 500; }
+.ts-sr-input:focus { border-color: var(--c); box-shadow: 0 0 0 2px rgba(63,169,245,.17); }
+.ts-sr-bar { flex: none; display: flex; align-items: center; gap: 6px; min-height: 20px; }
+.ts-sr-modes { flex: none; display: flex; border: 1px solid var(--pv-border); border-radius: 6px; overflow: hidden; }
+.ts-sr-modes button { height: 19px; padding: 0 8px; border: 0; background: transparent; color: var(--pv-muted); font-family: inherit; font-size: 9px; font-weight: 600; line-height: 1; cursor: pointer; }
+.ts-sr-modes button + button { border-left: 1px solid var(--pv-border); }
+.ts-sr-modes button.on { color: var(--pv-ink); background: rgba(63,169,245,.24); box-shadow: inset 0 0 0 1px var(--c); }
+.ts-sr-jump { flex: none; height: 21px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--pv-border); background: rgba(63,169,245,.2); color: var(--pv-ink); font-family: inherit; font-size: 10px; font-weight: 650; line-height: 1; cursor: pointer; transition: background .13s ease, border-color .13s ease; }
+.ts-sr-jump:hover:not(:disabled) { background: rgba(63,169,245,.32); border-color: var(--c); }
+.ts-sr-jump:disabled { opacity: .32; cursor: default; }
+.ts-sr-count { margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 9px/1 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--pv-muted); font-variant-numeric: tabular-nums; }
+.ts-sr-result { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.ts-sr-section { height: 100%; }
+.ts-sr-text { margin: 1px 0 0; font-weight: 650; line-height: 1.38; color: var(--pv-ink); white-space: pre-wrap; word-break: break-word; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+.ts-search-mark { padding: 0 1px; border-radius: 2px; background: #FFD54F; color: #1F1600; box-shadow: 0 0 0 1px rgba(255,213,79,.38); font-weight: 750; }
+.ts-sr-empty { margin: 0; padding: 8px 2px 0; color: var(--pv-muted); font-size: 11px; line-height: 1.5; font-weight: 500; }
+.ts-search-history { position: fixed; z-index: 46; max-height: 280px; overflow: auto; padding: 5px; border-radius: 10px; border: 1px solid var(--pv-border); background: var(--pv-bg); color: var(--pv-ink); box-shadow: 0 12px 34px rgba(0,0,0,.42); animation: ts-pop .12s ease-out; }
+.ts-history-row { display: flex; align-items: center; gap: 2px; height: 29px; }
+.ts-history-item { flex: 1 1 auto; min-width: 0; height: 29px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent; color: var(--pv-ink); font-family: inherit; font-size: 11px; font-weight: 500; line-height: 29px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.ts-history-item:hover, .ts-history-item:focus-visible { background: rgba(128,128,128,.24); outline: none; }
+.ts-history-delete { flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--pv-muted); opacity: .5; font-family: inherit; font-size: 15px; font-weight: 500; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: color .12s ease, opacity .12s ease, background .12s ease; }
+.ts-history-delete:hover, .ts-history-delete:focus-visible { color: var(--pv-danger, #FF6B7A); opacity: 1; background: rgba(229,72,77,.14); outline: none; }
+.ts-history-clear { display: block; width: 100%; height: 30px; margin-top: 4px; padding: 0 8px; border: 0; border-top: 1px solid var(--pv-border); border-radius: 0 0 6px 6px; background: transparent; color: var(--pv-danger, #FF6B7A); font-family: inherit; font-size: 11px; font-weight: 750; line-height: 30px; text-align: left; cursor: pointer; }
+.ts-history-clear:hover, .ts-history-clear:focus-visible { background: rgba(229,72,77,.14); outline: none; }
 .ts-pv-foot { position: relative; z-index: 1; height: 24px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border-top: 1px solid var(--pv-border); font: 500 10px/1 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--pv-muted); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ts-mark { position: fixed; width: 4px; height: 4px; border-radius: 50%; pointer-events: none; z-index: 37; box-shadow: 0 0 0 1px rgba(0,0,0,.16), 0 0 4px var(--g); }
 .ts-settings { position: fixed; width: 252px; z-index: 43; padding: 11px 12px 10px; border-radius: 13px; color: #E6EEFB; background: linear-gradient(160deg, rgba(14,23,39,.985), rgba(8,14,25,.985)); border: 1px solid rgba(148,163,184,.28); box-shadow: 0 20px 54px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter: blur(14px); contain: layout paint; animation: ts-pop .14s ease-out; }
@@ -225,6 +327,7 @@ window.__ModuleLoader__.load({
 .ts-seg button { flex: 1; height: 24px; border: 0; background: transparent; color: #A9BCD4; font: 600 10px/1 inherit; cursor: pointer; transition: all .12s ease; }
 .ts-seg button + button { border-left: 1px solid rgba(148,163,184,.16); }
 .ts-seg button.on { background: rgba(3,155,229,.22); color: #EAF7FF; box-shadow: inset 0 0 0 1px rgba(3,155,229,.65); }
+.ts-seg button.armed { background: #98FF98; border-color: #039BE5; color: #123B12; box-shadow: 0 0 0 1px rgba(3,155,229,.55), 0 0 14px rgba(3,155,229,.28); }
 .ts-switch { flex: 1; height: 24px; border-radius: 7px; border: 1px solid rgba(148,163,184,.22); background: rgba(20,32,50,.65); color: #A9BCD4; font: 600 10px/1 inherit; cursor: pointer; }
 .ts-switch.on { background: rgba(95,191,138,.16); color: #B9F0D2; border-color: rgba(139,232,186,.4); }
 .ts-steps { flex: 1; display: flex; align-items: center; gap: 4px; }
@@ -248,6 +351,8 @@ window.__ModuleLoader__.load({
 @keyframes ts-pop { from { opacity: 0; transform: translateY(4px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes ts-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ts-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.ts-page-hl-layer { position: absolute; inset: 0; z-index: 4; overflow: visible; pointer-events: none; }
+.ts-page-hl-mark { position: absolute; display: block; border-radius: 2px; background: rgba(255,213,79,.44); box-shadow: 0 0 0 1px rgba(255,196,0,.16); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .ts-lens, .ts-hot, .ts-tick, .ts-preview, .ts-settings, .ts-toast { transition: none; animation: none; } }
 `
 
@@ -271,6 +376,327 @@ window.__ModuleLoader__.load({
       const hours = String(date.getHours()).padStart(2, '0')
       const minutes = String(date.getMinutes()).padStart(2, '0')
       return `${formatLocalDate(ms)} ${hours}:${minutes}`
+    }
+
+    // --- session search helpers (pure; no React or DOM dependencies) ---
+    function searchNormalizeText(raw) {
+      let text = ''
+      const spans = []
+      let pendingSpace = null
+      let pos = 0
+      for (const ch of String(raw ?? '')) {
+        const start = pos
+        pos += ch.length
+        if (/\s/u.test(ch)) {
+          if (pendingSpace === null) pendingSpace = { start, end: pos }
+          else pendingSpace.end = pos
+          continue
+        }
+        if (pendingSpace !== null && text !== '') {
+          text += ' '
+          spans.push({ start: pendingSpace.start, end: pendingSpace.end })
+        }
+        pendingSpace = null
+        const lower = ch.toLowerCase()
+        for (let index = 0; index < lower.length; index += 1) {
+          text += lower[index]
+          spans.push({ start, end: pos })
+        }
+      }
+      return { text, spans }
+    }
+
+    function searchMergeRanges(ranges) {
+      const sorted = ranges
+        .filter(range => range !== null && range !== undefined && Number.isFinite(range.start) && Number.isFinite(range.end) && range.end > range.start)
+        .sort((left, right) => left.start - right.start || left.end - right.end)
+      const merged = []
+      for (const range of sorted) {
+        const last = merged.at(-1)
+        if (last !== undefined && range.start <= last.end) last.end = Math.max(last.end, range.end)
+        else merged.push({ start: range.start, end: range.end })
+      }
+      return merged
+    }
+
+    function searchTextFromBlocks(blocks, speaker) {
+      if (typeof blocks === 'string') return blocks.replace(/\r\n?/g, '\n')
+      if (!Array.isArray(blocks)) return ''
+      const parts = []
+      for (const block of blocks) {
+        if (typeof block === 'string') {
+          if (block !== '') parts.push(block)
+          continue
+        }
+        if (block === null || typeof block !== 'object') continue
+        const wanted = speaker === 'agent' ? block.kind === 'text' : block.type === 'text'
+        if (wanted && typeof block.text === 'string' && block.text !== '') parts.push(block.text)
+      }
+      return parts.join('\n').replace(/\r\n?/g, '\n')
+    }
+
+    function collectSearchMessages(snapshot) {
+      const store = snapshot && snapshot.nodes
+      if (store === null || store === undefined || typeof store.values !== 'function') return []
+      let nodes
+      try {
+        nodes = store.values()
+      } catch {
+        return []
+      }
+      if (!Array.isArray(nodes)) return []
+      const messages = []
+      for (let index = 0; index < nodes.length; index += 1) {
+        const node = nodes[index]
+        const data = node && node.data
+        if (node === null || node === undefined || data === null || data === undefined) continue
+        let speaker
+        let turn
+        let blocks
+        if (node.kind === 'user' || node.kind === 'steering') {
+          speaker = 'user'
+          turn = node.location && node.location.turn ? node.location.turn.turn : undefined
+          blocks = data.content
+        } else if (node.kind === 'assistant-step') {
+          speaker = 'agent'
+          turn = data.turn
+          blocks = data.blocks
+        } else {
+          continue
+        }
+        if (!Number.isSafeInteger(turn) || turn < 1) continue
+        const text = searchTextFromBlocks(blocks, speaker)
+        if (text.trim() === '') continue
+        const seq = Number.isFinite(node.anchorSeq)
+          ? node.anchorSeq
+          : Number.isFinite(data.seq) ? data.seq : index
+        const time = Number.isFinite(data.time)
+          ? data.time
+          : Number.isFinite(node.time) ? node.time : NaN
+        messages.push({
+          id: String(node.key ?? node.id ?? index),
+          turn,
+          speaker,
+          seq,
+          time,
+          text,
+        })
+      }
+      messages.sort((left, right) => right.turn - left.turn || right.seq - left.seq || left.id.localeCompare(right.id))
+      return messages
+    }
+
+    function searchMatchesInMessage(raw, query, mode) {
+      const view = searchNormalizeText(raw)
+      const needle = searchNormalizeText(query)
+      if (needle.text === '') return []
+      const found = []
+      if (mode === 'fuzzy') {
+        const compact = needle.text.replace(/ /g, '')
+        if (compact === '') return []
+        let from = 0
+        while (from < view.text.length) {
+          const matched = []
+          let cursor = from
+          let complete = true
+          for (const ch of compact) {
+            const at = view.text.indexOf(ch, cursor)
+            if (at < 0) {
+              complete = false
+              break
+            }
+            matched.push(view.spans[at])
+            cursor = at + ch.length
+          }
+          if (!complete) break
+          const merged = searchMergeRanges(matched)
+          if (merged.length === 0) break
+          found.push(merged)
+          from = cursor
+        }
+        return found
+      }
+      let from = 0
+      while (needle.text !== '') {
+        const at = view.text.indexOf(needle.text, from)
+        if (at < 0) break
+        const first = view.spans[at]
+        const last = view.spans[at + needle.text.length - 1]
+        found.push([{ start: first.start, end: last.end }])
+        from = at + Math.max(1, needle.text.length)
+      }
+      return found
+    }
+
+    function searchFindResults(messages, query, mode) {
+      if (searchNormalizeText(query).text === '') return []
+      const results = []
+      for (const message of messages) {
+        const matches = searchMatchesInMessage(message.text, query, mode)
+        for (let index = 0; index < matches.length; index += 1) {
+          const marks = matches[index]
+          if (marks.length === 0) continue
+          results.push({
+            ...message,
+            id: `${message.id}:${index}`,
+            marks,
+            matchStart: marks[0].start,
+            matchEnd: marks[marks.length - 1].end,
+          })
+        }
+      }
+      return results
+    }
+
+    function searchCharWeight(ch) {
+      const cp = ch.codePointAt(0) ?? 0
+      if (cp >= 0x2E80 || cp >= 0x1F000) return 1.0
+      if (/\s/u.test(ch)) return 0.34
+      return 0.56
+    }
+
+    function searchBuildSnippet(raw, marks) {
+      const text = String(raw ?? '')
+      const valid = searchMergeRanges(marks)
+      if (valid.length === 0) return { text: '', marks: [] }
+      const anchorStart = valid[0].start
+      const anchorEnd = valid[valid.length - 1].end
+
+      let start = anchorStart
+      let beforeUnits = 0
+      let beforeBreaks = 0
+      let cursor = anchorStart
+      while (cursor > 0) {
+        let prev = cursor - 1
+        if (prev > 0 && text.charCodeAt(prev) >= 0xDC00 && text.charCodeAt(prev) <= 0xDFFF
+          && text.charCodeAt(prev - 1) >= 0xD800 && text.charCodeAt(prev - 1) <= 0xDBFF) prev -= 1
+        const ch = text.slice(prev, cursor)
+        if (ch === '\n') {
+          if (beforeBreaks >= 2) break
+          beforeBreaks += 1
+        } else {
+          const weight = searchCharWeight(ch)
+          if (beforeUnits > 0 && beforeUnits + weight > SEARCH_LINE_UNITS * 2) break
+          beforeUnits += weight
+        }
+        cursor = prev
+        start = cursor
+      }
+
+      let end = anchorEnd
+      let afterUnits = 0
+      let afterBreaks = 0
+      cursor = anchorEnd
+      while (cursor < text.length) {
+        const ch = String.fromCodePoint(text.codePointAt(cursor))
+        if (ch === '\n') {
+          if (afterBreaks >= 3) break
+          afterBreaks += 1
+        } else {
+          const weight = searchCharWeight(ch)
+          if (afterUnits > 0 && afterUnits + weight > SEARCH_LINE_UNITS * 3) break
+          afterUnits += weight
+        }
+        cursor += ch.length
+        end = cursor
+      }
+
+      const prefix = start > 0 ? '… ' : ''
+      const suffix = end < text.length ? ' …' : ''
+      const shifted = []
+      for (const mark of valid) {
+        const left = Math.max(mark.start, start)
+        const right = Math.min(mark.end, end)
+        if (right <= left) continue
+        shifted.push({ start: prefix.length + left - start, end: prefix.length + right - start })
+      }
+      return {
+        text: `${prefix}${text.slice(start, end)}${suffix}`,
+        marks: searchMergeRanges(shifted),
+      }
+    }
+    // --- end session search helpers ---
+
+    function SearchIcon({ size = 13 }) {
+      return h('svg', {
+        className: 'ts-find-icon',
+        viewBox: '0 0 20 20',
+        width: size,
+        height: size,
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 2.05,
+        strokeLinecap: 'round',
+        strokeLinejoin: 'round',
+        focusable: false,
+        'aria-hidden': true,
+      },
+      h('circle', { cx: 8.3, cy: 8.3, r: 6 }),
+      h('path', { d: 'M12.6 12.6L17.6 17.6' }),
+      )
+    }
+
+    function searchHighlightedNodes(text, marks) {
+      const nodes = []
+      let cursor = 0
+      for (let index = 0; index < marks.length; index += 1) {
+        const mark = marks[index]
+        const start = Math.max(cursor, Math.min(text.length, mark.start))
+        const end = Math.max(start, Math.min(text.length, mark.end))
+        if (start > cursor) nodes.push(text.slice(cursor, start))
+        if (end > start) nodes.push(h('mark', { key: `search-mark-${index}`, className: 'ts-search-mark' }, text.slice(start, end)))
+        cursor = end
+      }
+      if (cursor < text.length) nodes.push(text.slice(cursor))
+      return nodes
+    }
+
+    function collectSearchRanges(content, query, mode) {
+      if (content === null || content === undefined || searchNormalizeText(query).text === '') return []
+      const ranges = []
+      for (const row of content.querySelectorAll('[data-chat-turn]')) {
+        if (!(row instanceof Element)) continue
+        const kind = row.getAttribute('data-chat-flow-kind')
+        if (kind !== 'user' && kind !== 'steering' && kind !== 'assistant-step') continue
+        if (row.hasAttribute('hidden') || row.hasAttribute('data-turn-process-hidden')) continue
+        if (row.getClientRects().length === 0) continue
+        const segments = []
+        let raw = ''
+        const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (node.nodeValue === null || node.nodeValue === '') return NodeFilter.FILTER_REJECT
+            const parent = node.parentElement
+            if (parent === null) return NodeFilter.FILTER_REJECT
+            if (parent.closest('button, [role="button"], [aria-hidden="true"], script, style, textarea, input, select, option') !== null) {
+              return NodeFilter.FILTER_REJECT
+            }
+            if (parent.closest('[hidden], [data-turn-process-hidden]') !== null) return NodeFilter.FILTER_REJECT
+            return NodeFilter.FILTER_ACCEPT
+          },
+        })
+        while (walker.nextNode()) {
+          const node = walker.currentNode
+          const value = node.nodeValue ?? ''
+          if (value === '') continue
+          segments.push({ start: raw.length, end: raw.length + value.length, node })
+          raw += value
+        }
+        if (raw === '') continue
+        for (const marks of searchMatchesInMessage(raw, query, mode)) {
+          for (const mark of marks) {
+            for (const segment of segments) {
+              const from = Math.max(mark.start, segment.start)
+              const to = Math.min(mark.end, segment.end)
+              if (to <= from) continue
+              const range = document.createRange()
+              range.setStart(segment.node, from - segment.start)
+              range.setEnd(segment.node, to - segment.start)
+              ranges.push(range)
+            }
+          }
+        }
+      }
+      return ranges
     }
 
     function sleep(ms) {
@@ -311,6 +737,7 @@ window.__ModuleLoader__.load({
         previewPos: null,
         startMarker: 'show',
         turnMemory: 'clear',
+        searchHistory: 'remember',
         previewPins: {},
       }
       try {
@@ -327,6 +754,7 @@ window.__ModuleLoader__.load({
         if (typeof value.previewBg === 'string' && HEX_COLOR.test(value.previewBg)) base.previewBg = value.previewBg.toLowerCase()
         if (value.startMarker === 'show' || value.startMarker === 'hide') base.startMarker = value.startMarker
         if (value.turnMemory === 'keep' || value.turnMemory === 'clear') base.turnMemory = value.turnMemory
+        if (value.searchHistory === 'remember' || value.searchHistory === 'clear') base.searchHistory = value.searchHistory
         if (value.previewPins !== null && typeof value.previewPins === 'object' && !Array.isArray(value.previewPins)) {
           const pins = {}
           for (const [key, pin] of Object.entries(value.previewPins)) {
@@ -428,6 +856,94 @@ window.__ModuleLoader__.load({
       },
     }
 
+    // --- search history store (per conversation, newest first, deduplicated) ---
+    function searchHistoryDisplay(raw) {
+      return String(raw ?? '').replace(/\s+/g, ' ').trim()
+    }
+
+    function loadSearchHistory() {
+      try {
+        const raw = localStorage.getItem(SEARCH_HISTORY_KEY)
+        if (!raw) return {}
+        const value = JSON.parse(raw)
+        if (value === null || typeof value !== 'object' || Array.isArray(value)) return {}
+        const map = {}
+        for (const [key, list] of Object.entries(value)) {
+          if (key === '' || !Array.isArray(list)) continue
+          const cleaned = []
+          for (const item of list) {
+            if (typeof item !== 'string') continue
+            const display = searchHistoryDisplay(item)
+            if (display === '') continue
+            const normalized = searchNormalizeText(display).text
+            if (normalized === '' || cleaned.some(existing => searchNormalizeText(existing).text === normalized)) continue
+            cleaned.push(display)
+            if (cleaned.length >= MAX_SEARCH_HISTORY) break
+          }
+          if (cleaned.length > 0) map[key] = cleaned
+        }
+        return map
+      } catch {
+        return {}
+      }
+    }
+
+    function persistSearchHistory(map) {
+      try {
+        if (Object.keys(map).length === 0) localStorage.removeItem(SEARCH_HISTORY_KEY)
+        else localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(map))
+      } catch {
+        // Storage is optional; the in-memory history still serves this page.
+      }
+    }
+
+    const searchHistoryStore = {
+      map: loadSearchHistory(),
+      list(sessionId) {
+        return this.map[String(sessionId)] ?? []
+      },
+      remember(sessionId, raw) {
+        const display = searchHistoryDisplay(raw)
+        if (display === '') return false
+        const normalized = searchNormalizeText(display).text
+        if (normalized === '') return false
+        const key = String(sessionId)
+        const current = this.list(key)
+        const next = [display, ...current.filter(item => searchNormalizeText(item).text !== normalized)]
+          .slice(0, MAX_SEARCH_HISTORY)
+        if (next.length === current.length && next.every((item, index) => item === current[index])) return false
+        this.map[key] = next
+        persistSearchHistory(this.map)
+        return true
+      },
+      remove(sessionId, raw) {
+        const key = String(sessionId)
+        const normalized = searchNormalizeText(raw).text
+        const current = this.list(key)
+        if (normalized === '' || current.length === 0) return false
+        const next = current.filter(item => searchNormalizeText(item).text !== normalized)
+        if (next.length === current.length) return false
+        if (next.length === 0) delete this.map[key]
+        else this.map[key] = next
+        persistSearchHistory(this.map)
+        return true
+      },
+      clearSession(sessionId) {
+        const key = String(sessionId)
+        if (!Object.prototype.hasOwnProperty.call(this.map, key)) return false
+        delete this.map[key]
+        persistSearchHistory(this.map)
+        return true
+      },
+      clearAll() {
+        if (Object.keys(this.map).length === 0) return false
+        this.map = {}
+        persistSearchHistory(this.map)
+        return true
+      },
+    }
+    // --- end search history store ---
+
     /** Widest conversation surface wins the single floating rail. */
     const surfaceState = { primary: null, listeners: new Set(), seats: new Map() }
     function surfaceSubscribe(listener) {
@@ -497,6 +1013,21 @@ window.__ModuleLoader__.load({
       return row.getBoundingClientRect().height > 0
     }
 
+    function conversationVisibleRect(content, scroller) {
+      const contentBox = content.getBoundingClientRect()
+      const scrollerBox = scroller.getBoundingClientRect()
+      const left = Math.max(0, contentBox.left, scrollerBox.left)
+      const right = Math.min(window.innerWidth, contentBox.right, scrollerBox.right)
+      const top = Math.max(0, contentBox.top, scrollerBox.top)
+      let bottom = Math.min(window.innerHeight, contentBox.bottom, scrollerBox.bottom)
+      const composer = scroller.querySelector('[data-composer-seat]') ?? content.querySelector('[data-composer-seat]')
+      if (composer !== null) {
+        const box = composer.getBoundingClientRect()
+        if (box.height > 0 && box.top > top && box.top < bottom) bottom = box.top
+      }
+      return { left, right, top, bottom }
+    }
+
     function findRow(content, item) {
       let hidden = null
       if (item.anchorKey !== null) {
@@ -559,7 +1090,7 @@ window.__ModuleLoader__.load({
     function TurnScrubber(props) {
       const {
         t, store, openPlugins, localeSubscribe, localeSnapshot,
-        sessionId, useChat, useProjection,
+        sessionId, useChat, useProjection, contextMenus, selectionSearch,
       } = props
       const id = useId()
       const anchorRef = useRef(null)
@@ -568,11 +1099,15 @@ window.__ModuleLoader__.load({
       const gearRef = useRef(null)
       const settingsCloseRef = useRef(null)
       const previewRef = useRef(null)
+      const searchInputRef = useRef(null)
+      const historyRef = useRef(null)
       const settingsRef = useRef(null)
       const previewHoverRef = useRef(false)
       const [resetArmed, setResetArmed] = useState(false)
       const resetHoldTimerRef = useRef(0)
       const resetArmedRef = useRef(false)
+      const searchClearTimerRef = useRef(0)
+      const searchClearArmedRef = useRef(false)
       const fileRef = useRef(null)
       const audioRef = useRef(null)
       const audioStopRef = useRef(null)
@@ -616,6 +1151,15 @@ window.__ModuleLoader__.load({
       const [activeTurn, setActiveTurn] = useState(null)
       const [previewTurn, setPreviewTurn] = useState(null)
       const [settingsOpen, setSettingsOpen] = useState(false)
+      const [searchOpen, setSearchOpen] = useState(false)
+      const [searchQuery, setSearchQuery] = useState('')
+      const [searchMode, setSearchMode] = useState('exact')
+      const [searchIndex, setSearchIndex] = useState(0)
+      const [searchFocusRequest, setSearchFocusRequest] = useState(0)
+      const [historyOpen, setHistoryOpen] = useState(false)
+      const [pageSearch, setPageSearch] = useState(null)
+      const [searchHistoryRevision, setSearchHistoryRevision] = useState(0)
+      const [searchClearArmed, setSearchClearArmed] = useState(false)
       const [dragging, setDragging] = useState(false)
       const [busy, setBusy] = useState(false)
       const [toast, setToast] = useState(null)
@@ -631,6 +1175,15 @@ window.__ModuleLoader__.load({
       const outline = useProjection('turnOutline')
       const loaded = useChat(snapshot => snapshot.navigation.items())
       const timelineTurns = useChat(snapshot => snapshot.timeline.turns)
+      const searchSnapshot = useChat(snapshot => (searchOpen ? snapshot : null))
+      const searchMessages = useMemo(
+        () => (searchOpen && searchSnapshot !== null ? collectSearchMessages(searchSnapshot) : []),
+        [searchOpen, searchSnapshot],
+      )
+      const searchResults = useMemo(
+        () => searchFindResults(searchMessages, searchQuery, searchMode),
+        [searchMessages, searchQuery, searchMode],
+      )
       const turns = useMemo(() => mergeTurns(outline, loaded), [outline, loaded])
       const turnCount = turns.length
       const latestTurn = turnCount > 0 ? turns[turnCount - 1].turn : null
@@ -649,6 +1202,10 @@ window.__ModuleLoader__.load({
       const previewItem = previewTurn === null
         ? undefined
         : turns.find(item => item.turn === previewTurn)
+      const searchActiveIndex = searchResults.length === 0
+        ? 0
+        : Math.min(Math.max(searchIndex, 0), searchResults.length - 1)
+      const searchResult = searchOpen ? searchResults[searchActiveIndex] : undefined
       const previewLocation = previewItem === undefined ? undefined : timelineTurns?.get(previewItem.turn)
       const previewStartTime = previewLocation?.start?.time
       const previewEndTime = previewLocation?.end?.time ?? previewStartTime
@@ -657,13 +1214,20 @@ window.__ModuleLoader__.load({
       const previewUserDateTitle = formatLocalDateTime(previewStartTime)
       const previewAgentDateTitle = formatLocalDateTime(previewEndTime)
       const sessionKey = String(sessionId)
+      const searchHistory = useMemo(
+        () => (settings.searchHistory === 'remember' ? searchHistoryStore.list(sessionKey) : []),
+        [settings.searchHistory, sessionKey, searchHistoryRevision],
+      )
       const explicitPreviewPin = Object.prototype.hasOwnProperty.call(settings.previewPins, sessionKey)
         ? settings.previewPins[sessionKey]
         : null
       const previewPinned = explicitPreviewPin === true
-      const previewColor = previewItem === undefined
+      const cardTurn = searchOpen
+        ? (searchResult === undefined ? (current === undefined ? latestTurn : current.turn) : searchResult.turn)
+        : (previewItem === undefined ? null : previewItem.turn)
+      const previewColor = cardTurn === null || cardTurn === undefined
         ? color
-        : PALETTE[(previewItem.turn - 1) % PALETTE.length]
+        : PALETTE[(cardTurn - 1) % PALETTE.length]
       const showToast = useCallback((text) => {
         setToast({ text, at: Date.now() })
         const timer = setTimeout(() => { setToast(existing => (existing !== null && Date.now() - existing.at >= 2400 ? null : existing)) }, 2600)
@@ -691,6 +1255,13 @@ window.__ModuleLoader__.load({
       }, [])
 
       useEffect(() => { activeRef.current = activeTurn }, [activeTurn])
+
+      useEffect(() => {
+        if (!historyOpen) return
+        const onResize = () => setHistoryOpen(false)
+        window.addEventListener('resize', onResize)
+        return () => window.removeEventListener('resize', onResize)
+      }, [historyOpen])
 
       // Resolve the owning conversation surface once mounted.
       useEffect(() => {
@@ -758,11 +1329,20 @@ window.__ModuleLoader__.load({
           pendingRestoreRef.current = null
           cancelRestore()
           setPreviewTurn(null)
+          setSearchOpen(false)
+          setSearchQuery('')
+          setSearchMode('exact')
+          setSearchIndex(0)
+          setHistoryOpen(false)
+          setPageSearch(null)
           flushTurnMemory()
         }
         if (turnCount === 0) {
           lastTurnRef.current = null
           setActiveTurn(null)
+          setSearchOpen(false)
+          setHistoryOpen(false)
+          setPageSearch(null)
           return
         }
         const last = latestTurn
@@ -948,25 +1528,32 @@ window.__ModuleLoader__.load({
           const now = performance.now()
           if (now - last < 160) return
           last = now
-          const contentBox = content.getBoundingClientRect()
+          const visible = conversationVisibleRect(content, scroller)
+          if (visible.right <= visible.left || visible.bottom <= visible.top) {
+            setMarkDots(previous => (previous.length === 0 ? previous : []))
+            return
+          }
           const seen = new Set()
           const dots = []
           for (const row of content.querySelectorAll('[data-chat-flow-kind="user"]')) {
             const turn = Number(row.dataset.chatTurn)
             if (!Number.isSafeInteger(turn) || turn < 1 || seen.has(turn)) continue
-            const box = row.getBoundingClientRect()
-            if (box.height <= 0 || box.bottom < contentBox.top || box.top > contentBox.bottom) continue
             seen.add(turn)
+            const box = row.getBoundingClientRect()
+            if (box.height <= 0 || box.bottom < visible.top || box.top > visible.bottom) continue
             let anchor = box
             for (const child of row.children) {
               const childBox = child.getBoundingClientRect()
               if (childBox.width > 0 && childBox.height > 0) { anchor = childBox; break }
             }
+            const x = Math.max(6, visible.left + 2, anchor.left - 8)
+            const y = anchor.top + 10
+            if (x + 4 > visible.right || y < visible.top || y + 4 > visible.bottom) continue
             const palette = PALETTE[(turn - 1) % PALETTE.length]
             dots.push({
               key: `dot-${turn}`,
-              x: Math.max(6, anchor.left - 8),
-              y: anchor.top + 10,
+              x,
+              y,
               color: palette.bar,
               glow: palette.glow,
             })
@@ -1014,15 +1601,70 @@ window.__ModuleLoader__.load({
         if (!panelActive) return
         setPreviewTurn(null)
         setSettingsOpen(false)
+        setSearchOpen(false)
+        setHistoryOpen(false)
+        setPageSearch(null)
       }, [panelActive])
 
       useEffect(() => {
-        if (previewTurn !== null) return
+        if (previewTurn !== null || searchOpen) return
         previewDragRef.current = null
         previewDragPosRef.current = null
         setPreviewDragging(false)
         setPreviewDragPos(null)
-      }, [previewTurn])
+      }, [previewTurn, searchOpen])
+
+      useEffect(() => {
+        if (searchResults.length === 0) {
+          if (searchIndex !== 0) setSearchIndex(0)
+          return
+        }
+        if (searchIndex >= searchResults.length) setSearchIndex(searchResults.length - 1)
+      }, [searchResults.length, searchIndex])
+
+      useEffect(() => {
+        if (!searchOpen || searchFocusRequest === 0) return
+        const timer = setTimeout(() => {
+          const input = searchInputRef.current
+          if (input === null) return
+          input.focus({ preventScroll: true })
+          try { input.select() } catch { /* ignore */ }
+        }, 0)
+        return () => clearTimeout(timer)
+      }, [searchOpen, searchFocusRequest])
+
+      useEffect(() => {
+        if (!searchOpen) return
+        if (searchNormalizeText(searchQuery).text === '') {
+          setPageSearch(previous => (previous === null ? previous : null))
+          return
+        }
+        setPageSearch(previous => (
+          previous !== null && previous.query === searchQuery && previous.mode === searchMode
+            ? previous
+            : { query: searchQuery, mode: searchMode }
+        ))
+      }, [searchOpen, searchQuery, searchMode])
+
+      useEffect(() => {
+        if (settings.searchHistory !== 'clear') return
+        searchHistoryStore.clearAll()
+        setSearchHistoryRevision(previous => previous + 1)
+        setHistoryOpen(false)
+      }, [settings.searchHistory])
+
+      useEffect(() => {
+        if (!historyOpen) return
+        const onDown = (event) => {
+          const target = event.target
+          if (!(target instanceof Node)) return
+          if (historyRef.current !== null && historyRef.current.contains(target)) return
+          if (searchInputRef.current !== null && searchInputRef.current.contains(target)) return
+          setHistoryOpen(false)
+        }
+        document.addEventListener('pointerdown', onDown, true)
+        return () => document.removeEventListener('pointerdown', onDown, true)
+      }, [historyOpen])
 
       const hintScheduledRef = useRef(false)
       useEffect(() => {
@@ -1117,7 +1759,7 @@ window.__ModuleLoader__.load({
           : rect.left + 8
       const railTop = rect === null
         ? 0
-        : clamp(rect.top + rect.height / 2, wrapHeight / 2 + 10, Math.max(wrapHeight / 2 + 10, window.innerHeight - wrapHeight / 2 - 10))
+        : clamp(rect.top + rect.height / 2, wrapHeight / 2 + 34, Math.max(wrapHeight / 2 + 34, window.innerHeight - wrapHeight / 2 - 10))
       const lensY = railTop + 22 + activeY
 
       const autoPreviewLeft = useMemo(() => {
@@ -1127,9 +1769,16 @@ window.__ModuleLoader__.load({
         if (left + 320 > window.innerWidth - 8) left = railLeft - 360
         return clamp(left, 8, Math.max(8, window.innerWidth - 328))
       }, [rect, railLeft, effectiveSide, viewport.width])
-      const defaultPreviewTop = clamp(rect === null ? 10 : rect.top + rect.height / 2 - 94, 10, Math.max(10, window.innerHeight - 198))
+      const viewportHeight = viewport.height > 0 ? viewport.height : window.innerHeight
+      const searchCardHeight = Math.max(SEARCH_CARD_MIN_HEIGHT, Math.min(
+        Math.round(148 + settings.fontSize * 8.3),
+        SEARCH_CARD_MAX_HEIGHT,
+        Math.max(SEARCH_CARD_MIN_HEIGHT, viewportHeight - 20),
+      ))
+      const cardHeight = searchOpen ? searchCardHeight : 188
+      const defaultPreviewTop = clamp(rect === null ? 10 : rect.top + rect.height / 2 - cardHeight / 2, 10, Math.max(10, viewportHeight - cardHeight - 10))
       const previewLeft = clamp(previewDragPos?.x ?? settings.previewPos?.x ?? autoPreviewLeft, 8, Math.max(8, window.innerWidth - 328))
-      const previewTop = clamp(previewDragPos?.y ?? settings.previewPos?.y ?? defaultPreviewTop, 10, Math.max(10, window.innerHeight - 198))
+      const previewTop = clamp(previewDragPos?.y ?? settings.previewPos?.y ?? defaultPreviewTop, 10, Math.max(10, viewportHeight - cardHeight - 10))
       const settingsLeft = useMemo(() => {
         if (rect === null) return 0
         let left = effectiveSide === 'right' ? railLeft - 296 : railLeft + 68
@@ -1342,17 +1991,32 @@ window.__ModuleLoader__.load({
         if (options.jump === true) void jumpTo(item)
       }, [turns, playTick, jumpTo, cancelRestore])
 
+      const rememberSearch = useCallback((raw) => {
+        if (settings.searchHistory !== 'remember') return
+        if (searchHistoryStore.remember(sessionKey, raw)) {
+          setSearchHistoryRevision(previous => previous + 1)
+        }
+      }, [settings.searchHistory, sessionKey])
       const scheduleHide = useCallback(() => {
         if (hideTimerRef.current !== null) { clearTimeout(hideTimerRef.current); hideTimerRef.current = null }
         if (previewPinned) {
+          if (searchOpen) return
           if (previewTurn !== null) {
             const turn = current?.turn ?? latestTurn
             if (turn !== null) setPreviewTurn(turn)
           }
           return
         }
-        hideTimerRef.current = setTimeout(() => { setPreviewTurn(null) }, 240)
-      }, [previewPinned, previewTurn, current?.turn, latestTurn])
+        hideTimerRef.current = setTimeout(() => {
+          setPreviewTurn(null)
+          if (searchOpen) {
+            rememberSearch(searchQuery)
+            setSearchOpen(false)
+            setHistoryOpen(false)
+            setPageSearch(null)
+          }
+        }, 240)
+      }, [previewPinned, previewTurn, searchOpen, current?.turn, latestTurn, rememberSearch, searchQuery])
       const cancelHide = useCallback(() => {
         if (hideTimerRef.current !== null) { clearTimeout(hideTimerRef.current); hideTimerRef.current = null }
       }, [])
@@ -1360,10 +2024,11 @@ window.__ModuleLoader__.load({
         (wrapRef.current !== null && wrapRef.current.contains(target))
         || (previewRef.current !== null && previewRef.current.contains(target))
         || (settingsRef.current !== null && settingsRef.current.contains(target))
+        || (historyRef.current !== null && historyRef.current.contains(target))
       ), [])
       useEffect(() => {
         if (previewPinned) { cancelHide(); return }
-        if (previewTurn !== null && !previewHoverRef.current) scheduleHide()
+        if ((previewTurn !== null || searchOpen) && !previewHoverRef.current) scheduleHide()
       }, [previewPinned])
       const togglePreviewPin = useCallback(() => {
         const next = !previewPinned
@@ -1371,6 +2036,98 @@ window.__ModuleLoader__.load({
         if (next) cancelHide()
         else if (!previewHoverRef.current) scheduleHide()
       }, [previewPinned, settings.previewPins, sessionKey, store, cancelHide, scheduleHide])
+      const selectedPreviewText = useCallback(() => {
+        const selection = window.getSelection()
+        if (selection === null || selection.isCollapsed) return ''
+        const anchor = selection.anchorNode
+        const focus = selection.focusNode
+        if (!(anchor instanceof Node) || previewRef.current === null || !previewRef.current.contains(anchor)) return ''
+        if (focus instanceof Node && !previewRef.current.contains(focus)) return ''
+        return selection.toString().replace(/\s+/g, ' ').trim()
+      }, [])
+      const clearSessionSearchHistory = useCallback(() => {
+        searchHistoryStore.clearSession(sessionKey)
+        setSearchHistoryRevision(previous => previous + 1)
+        setHistoryOpen(false)
+        showToast(t('search.historyClearedSession'))
+      }, [sessionKey, showToast, t])
+      const closeSearch = useCallback(() => {
+        rememberSearch(searchQuery)
+        setSearchOpen(false)
+        setHistoryOpen(false)
+        setPageSearch(null)
+        if (previewPinned && previewTurn === null) {
+          const target = current?.turn ?? latestTurn
+          if (target !== null && target !== undefined) setPreviewTurn(target)
+        }
+      }, [previewPinned, previewTurn, current?.turn, latestTurn, rememberSearch, searchQuery])
+      const openSearch = useCallback((initialText, initialMode) => {
+        cancelRestore()
+        cancelHide()
+        setSettingsOpen(false)
+        setSearchOpen(true)
+        setSearchMode(initialMode === 'fuzzy' ? 'fuzzy' : 'exact')
+        setSearchIndex(0)
+        setHistoryOpen(false)
+        if (typeof initialText === 'string') setSearchQuery(initialText.replace(/\s+/g, ' ').trim())
+        setSearchFocusRequest(previous => previous + 1)
+      }, [cancelRestore, cancelHide])
+      const toggleSearch = useCallback((initialText, initialMode) => {
+        if (searchOpen || pageSearch !== null) closeSearch()
+        else openSearch(initialText, initialMode)
+      }, [searchOpen, closeSearch, openSearch, pageSearch])
+      const chooseSearchHistory = useCallback((entry) => {
+        rememberSearch(entry)
+        setSearchQuery(entry)
+        setSearchIndex(0)
+        setHistoryOpen(false)
+        setSearchFocusRequest(previous => previous + 1)
+      }, [rememberSearch])
+      const removeSearchHistoryEntry = useCallback((entry) => {
+        searchHistoryStore.remove(sessionKey, entry)
+        setSearchHistoryRevision(previous => previous + 1)
+        if (searchHistoryStore.list(sessionKey).length === 0) setHistoryOpen(false)
+      }, [sessionKey])
+      const stepSearch = useCallback((delta) => {
+        const length = searchResults.length
+        if (length === 0) return
+        rememberSearch(searchQuery)
+        cancelHide()
+        setSearchIndex(previous => {
+          const active = Math.min(Math.max(previous, 0), length - 1)
+          return (active + delta + length) % length
+        })
+      }, [searchResults.length, cancelHide, rememberSearch, searchQuery])
+      const jumpToSearchResult = useCallback(() => {
+        if (searchResult === undefined) return
+        rememberSearch(searchQuery)
+        cancelHide()
+        setPageSearch(searchNormalizeText(searchQuery).text === '' ? null : { query: searchQuery, mode: searchMode })
+        setSearchOpen(false)
+        setHistoryOpen(false)
+        setPreviewTurn(searchResult.turn)
+        const item = turns.find(entry => entry.turn === searchResult.turn) ?? { turn: searchResult.turn, anchorKey: null }
+        void jumpTo(item)
+      }, [searchResult, searchQuery, searchMode, rememberSearch, cancelHide, turns, jumpTo])
+      useEffect(() => {
+        if (!isPrimary || selectionSearch === null || selectionSearch === undefined) return
+        const handler = (value) => {
+          if (value === null || value === undefined || value.sessionId !== String(sessionId)) return
+          if (typeof value.text !== 'string') return
+          const text = value.text.replace(/\s+/g, ' ').trim()
+          if (text !== '') openSearch(text)
+        }
+        const clearHandler = (value) => {
+          if (value === null || value === undefined || value.sessionId !== String(sessionId)) return
+          clearSessionSearchHistory()
+        }
+        selectionSearch.handler = handler
+        selectionSearch.clearHistoryHandler = clearHandler
+        return () => {
+          if (selectionSearch.handler === handler) selectionSearch.handler = null
+          if (selectionSearch.clearHistoryHandler === clearHandler) selectionSearch.clearHistoryHandler = null
+        }
+      }, [isPrimary, selectionSearch, sessionId, openSearch, clearSessionSearchHistory])
       const cancelResetHold = useCallback(() => {
         if (resetHoldTimerRef.current !== 0) {
           clearTimeout(resetHoldTimerRef.current)
@@ -1399,9 +2156,92 @@ window.__ModuleLoader__.load({
         store.set({ previewPins: {} })
         showToast(t('settings.pinResetDone'))
       }, [store, t, showToast])
+      const cancelSearchClearHold = useCallback(() => {
+        if (searchClearTimerRef.current !== 0) {
+          clearTimeout(searchClearTimerRef.current)
+          searchClearTimerRef.current = 0
+        }
+        searchClearArmedRef.current = false
+        setSearchClearArmed(false)
+      }, [])
+      const startSearchClearHold = useCallback(() => {
+        cancelSearchClearHold()
+        searchClearTimerRef.current = setTimeout(() => {
+          searchClearTimerRef.current = 0
+          searchClearArmedRef.current = true
+          setSearchClearArmed(true)
+        }, 1200)
+      }, [cancelSearchClearHold])
+      const finishSearchClearHold = useCallback(() => {
+        if (searchClearTimerRef.current !== 0) {
+          clearTimeout(searchClearTimerRef.current)
+          searchClearTimerRef.current = 0
+        }
+        const armed = searchClearArmedRef.current
+        searchClearArmedRef.current = false
+        setSearchClearArmed(false)
+        if (!armed) return
+        store.set({ searchHistory: 'clear' })
+        searchHistoryStore.clearAll()
+        setSearchHistoryRevision(previous => previous + 1)
+        setHistoryOpen(false)
+        showToast(t('settings.searchHistoryCleared'))
+      }, [store, t, showToast])
       useEffect(() => () => {
         if (resetHoldTimerRef.current !== 0) clearTimeout(resetHoldTimerRef.current)
+        if (searchClearTimerRef.current !== 0) clearTimeout(searchClearTimerRef.current)
       }, [])
+
+      useEffect(() => {
+        if (pageSearch === null || surface === null) return
+        const content = surface.content
+        const column = content.querySelector('[data-chat-flow]')
+        if (!(column instanceof HTMLElement)) return
+        const layer = document.createElement('div')
+        layer.className = 'ts-page-hl-layer'
+        layer.setAttribute('aria-hidden', 'true')
+        column.appendChild(layer)
+        let frame = 0
+        const paint = () => {
+          frame = 0
+          const ranges = collectSearchRanges(content, pageSearch.query, pageSearch.mode)
+          const columnBox = column.getBoundingClientRect()
+          const parts = []
+          for (const range of ranges) {
+            for (const rect of range.getClientRects()) {
+              if (rect.width <= 0 || rect.height <= 0) continue
+              const mark = document.createElement('i')
+              mark.className = 'ts-page-hl-mark'
+              mark.style.left = `${rect.left - columnBox.left}px`
+              mark.style.top = `${rect.top - columnBox.top}px`
+              mark.style.width = `${rect.width}px`
+              mark.style.height = `${rect.height}px`
+              parts.push(mark)
+            }
+          }
+          layer.replaceChildren(...parts)
+        }
+        const schedule = () => { if (frame === 0) frame = requestAnimationFrame(paint) }
+        paint()
+        const observer = new MutationObserver(schedule)
+        observer.observe(content, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: ['hidden', 'data-turn-process-hidden', 'open', 'data-chat-turn', 'data-chat-flow-kind'],
+        })
+        const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null
+        if (resizeObserver !== null) resizeObserver.observe(content)
+        window.addEventListener('resize', schedule)
+        return () => {
+          if (frame !== 0) cancelAnimationFrame(frame)
+          observer.disconnect()
+          if (resizeObserver !== null) resizeObserver.disconnect()
+          window.removeEventListener('resize', schedule)
+          layer.remove()
+        }
+      }, [pageSearch, surface])
 
       const scrollToLatestBottom = useCallback(() => {
         cancelRestore()
@@ -1574,11 +2414,11 @@ window.__ModuleLoader__.load({
         if (start === null) return
         const pos = {
           x: clamp(start.x + event.clientX - start.px, 8, Math.max(8, window.innerWidth - 328)),
-          y: clamp(start.y + event.clientY - start.py, 10, Math.max(10, window.innerHeight - 198)),
+          y: clamp(start.y + event.clientY - start.py, 10, Math.max(10, window.innerHeight - cardHeight - 10)),
         }
         previewDragPosRef.current = pos
         setPreviewDragPos(pos)
-      }, [])
+      }, [cardHeight])
 
       const endPreviewDrag = useCallback((event) => {
         if (previewDragRef.current === null) return
@@ -1618,11 +2458,17 @@ window.__ModuleLoader__.load({
             if (currentIndex === turnCount - 1) scrollToLatestBottom()
             else { cancelHide(); activateIndex(turnCount - 1, { jump: true }) }
             break
-          case 'Escape': setPreviewTurn(null); setSettingsOpen(false); break
-          case 'Enter': if (!settingsOpen) { setPreviewTurn(current === undefined ? null : current.turn) } break
+          case 'Escape':
+            setPreviewTurn(null)
+            setSearchOpen(false)
+            setHistoryOpen(false)
+            setPageSearch(null)
+            setSettingsOpen(false)
+            break
+          case 'Enter': if (!settingsOpen && !searchOpen) { setPreviewTurn(current === undefined ? null : current.turn) } break
           default: break
         }
-      }, [activateIndex, cancelHide, current, currentIndex, moveBy, scrollToLatestBottom, settingsOpen, turnCount])
+      }, [activateIndex, cancelHide, current, currentIndex, moveBy, scrollToLatestBottom, searchOpen, settingsOpen, turnCount])
 
       useEffect(() => {
         if (!isPrimary) return
@@ -1782,7 +2628,13 @@ window.__ModuleLoader__.load({
               },
               title: t('rail.settings'),
               'aria-label': t('rail.settings'),
-              onClick: () => { store.set({ enabled: true }); setSettingsOpen(true) },
+              onClick: () => {
+                store.set({ enabled: true })
+                setSearchOpen(false)
+                setHistoryOpen(false)
+                setPageSearch(null)
+                setSettingsOpen(true)
+              },
             }, '⚙'),
           ), document.body),
         )
@@ -1885,6 +2737,22 @@ window.__ModuleLoader__.load({
         ),
         h('button', {
           type: 'button',
+          className: `ts-gear ts-find-toggle${searchOpen || pageSearch !== null ? ' on' : ''}`,
+          title: t(searchOpen || pageSearch !== null ? 'search.exit' : 'search.find'),
+          'aria-label': t(searchOpen || pageSearch !== null ? 'search.exit' : 'search.find'),
+          'aria-pressed': searchOpen || pageSearch !== null,
+          onClick: () => {
+            engagedRef.current = true
+            cancelHide()
+            toggleSearch()
+          },
+          onPointerLeave: (event) => {
+            if (insidePluginUi(event.relatedTarget)) return
+            scheduleHide()
+          },
+        }, h(SearchIcon, { size: 13 })),
+        h('button', {
+          type: 'button',
           className: `ts-cap${busy ? ' busy' : ''}`,
           title: t('rail.pause'),
           'aria-label': t('rail.pause'),
@@ -1897,6 +2765,10 @@ window.__ModuleLoader__.load({
             if (latestTurn !== null) setActiveTurn(latestTurn)
             store.set({ enabled: false })
             setPreviewTurn(null)
+            if (searchOpen) rememberSearch(searchQuery)
+            setSearchOpen(false)
+            setHistoryOpen(false)
+            setPageSearch(null)
             setSettingsOpen(false)
           },
           onPointerLeave: (event) => {
@@ -1910,7 +2782,15 @@ window.__ModuleLoader__.load({
           className: 'ts-gear',
           title: t('rail.settings'),
           'aria-label': t('rail.settings'),
-          onClick: () => setSettingsOpen(open => !open),
+          onClick: () => {
+            if (searchOpen) {
+              rememberSearch(searchQuery)
+              setSearchOpen(false)
+              setHistoryOpen(false)
+              setPageSearch(null)
+            }
+            setSettingsOpen(open => !open)
+          },
           onPointerLeave: (event) => {
             if (insidePluginUi(event.relatedTarget)) return
             scheduleHide()
@@ -1918,12 +2798,121 @@ window.__ModuleLoader__.load({
         }, '⚙'),
       )
 
-      const preview = previewItem === undefined ? null : h('div', {
+      const previewTitle = cardTurn === null || cardTurn === undefined ? t('search.title') : turnName(t, cardTurn)
+      const searchHasQuery = searchNormalizeText(searchQuery).text !== ''
+      const searchSnippet = searchResult === undefined ? null : searchBuildSnippet(searchResult.text, searchResult.marks)
+      let searchBody = null
+      if (searchOpen) {
+        let searchContent
+        if (!searchHasQuery) {
+          searchContent = h('p', { className: 'ts-sr-empty' }, t('search.emptyHint'))
+        } else if (searchResult === undefined || searchSnippet === null) {
+          searchContent = h('p', { className: 'ts-sr-empty' }, t('search.noResults'))
+        } else {
+          const resultIsUser = searchResult.speaker === 'user'
+          const resultDate = formatLocalDateTime(searchResult.time)
+          searchContent = h('div', {
+            className: 'ts-pv-section ts-sr-section',
+            style: { '--who': resultIsUser ? pv.user : pv.agent },
+          },
+          h('div', { className: 'ts-pv-who' },
+            h('span', { className: 'ts-pv-name' }, resultIsUser ? userLabel : agentLabel),
+            resultDate === '' ? null : h('span', { className: 'ts-pv-date', title: resultDate }, `(${resultDate})`),
+          ),
+          h('p', { className: 'ts-sr-text', style: { fontSize: `${settings.fontSize}px` } },
+            ...searchHighlightedNodes(searchSnippet.text, searchSnippet.marks)),
+          )
+        }
+        searchBody = h('div', { className: 'ts-search-body' },
+          h('input', {
+            ref: searchInputRef,
+            type: 'text',
+            className: 'ts-sr-input',
+            value: searchQuery,
+            placeholder: t('search.placeholder'),
+            'aria-label': t('search.input'),
+            autoComplete: 'off',
+            spellCheck: false,
+            onFocus: () => { if (searchHistory.length > 0) setHistoryOpen(true) },
+            onClick: () => { if (searchHistory.length > 0) setHistoryOpen(true) },
+            onChange: (event) => {
+              setSearchQuery(event.target.value)
+              setSearchIndex(0)
+              setHistoryOpen(false)
+            },
+            onBlur: () => {
+              rememberSearch(searchQuery)
+              setHistoryOpen(false)
+            },
+            onContextMenu: (event) => {
+              setHistoryOpen(false)
+              if (contextMenus === null || contextMenus === undefined || typeof contextMenus.open !== 'function') return
+              event.preventDefault()
+              event.stopPropagation()
+              contextMenus.open({
+                kind: 'turnSliderSearchInput',
+                value: { sessionId: String(sessionId) },
+              }, { x: event.clientX, y: event.clientY })
+            },
+            onKeyDown: (event) => {
+              if (event.key === 'Escape' && historyOpen) {
+                event.preventDefault()
+                event.stopPropagation()
+                setHistoryOpen(false)
+                return
+              }
+              if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+              event.preventDefault()
+              stepSearch(event.shiftKey ? -1 : 1)
+            },
+          }),
+          h('div', { className: 'ts-sr-bar' },
+            h('div', { className: 'ts-sr-modes', role: 'group', 'aria-label': t('search.mode') },
+              h('button', {
+                type: 'button',
+                className: searchMode === 'exact' ? 'on' : '',
+                'aria-pressed': searchMode === 'exact',
+                title: t('search.exactHint'),
+                onMouseDown: (event) => event.preventDefault(),
+                onClick: () => { rememberSearch(searchQuery); setSearchMode('exact'); setSearchIndex(0) },
+              }, t('search.exact')),
+              h('button', {
+                type: 'button',
+                className: searchMode === 'fuzzy' ? 'on' : '',
+                'aria-pressed': searchMode === 'fuzzy',
+                title: t('search.fuzzyHint'),
+                onMouseDown: (event) => event.preventDefault(),
+                onClick: () => { rememberSearch(searchQuery); setSearchMode('fuzzy'); setSearchIndex(0) },
+              }, t('search.fuzzy')),
+            ),
+            h('button', {
+              type: 'button',
+              className: 'ts-sr-jump',
+              title: t('search.jumpHint'),
+              'aria-label': t('search.jump'),
+              disabled: searchResult === undefined,
+              onMouseDown: (event) => event.preventDefault(),
+              onClick: jumpToSearchResult,
+            }, t('search.jump')),
+            searchResults.length === 0 ? null : h('span', { className: 'ts-sr-count' },
+              t('search.position', { current: searchActiveIndex + 1, total: searchResults.length })),
+          ),
+          h('div', {
+            className: 'ts-sr-result',
+            role: 'region',
+            'aria-label': t('search.title'),
+            'aria-live': 'polite',
+          }, searchContent),
+        )
+      }
+
+      const preview = !searchOpen && previewItem === undefined ? null : h('div', {
         ref: previewRef,
-        className: 'ts-preview',
+        className: searchOpen ? 'ts-preview ts-search-card' : 'ts-preview',
         style: {
           left: `${previewLeft}px`,
           top: `${previewTop}px`,
+          height: searchOpen ? `${searchCardHeight}px` : undefined,
           '--c': previewColor.bar,
           '--g': previewColor.glow,
           '--pv-bg': settings.previewBg,
@@ -1932,9 +2921,10 @@ window.__ModuleLoader__.load({
           '--pv-grid': pv.grid,
           '--pv-head': pv.head,
           '--pv-border': pv.border,
+          '--pv-danger': pv.ink === '#101820' ? '#C6283A' : '#FF7A86',
         },
         role: 'dialog',
-        'aria-label': turnName(t, previewItem.turn),
+        'aria-label': searchOpen ? t('search.title') : turnName(t, previewItem.turn),
         onPointerEnter: () => { previewHoverRef.current = true; engagedRef.current = true; cancelHide() },
         onPointerLeave: (event) => {
           previewHoverRef.current = false
@@ -1942,11 +2932,25 @@ window.__ModuleLoader__.load({
           engagedRef.current = false
           if (previewDragRef.current === null) scheduleHide()
         },
+        onContextMenu: (event) => {
+          if (contextMenus === null || contextMenus === undefined || typeof contextMenus.open !== 'function') return
+          const text = selectedPreviewText()
+          if (text === '') return
+          event.preventDefault()
+          event.stopPropagation()
+          contextMenus.open({
+            kind: 'turnSliderPreviewSelection',
+            value: { sessionId: String(sessionId), text },
+          }, { x: event.clientX, y: event.clientY })
+        },
         onKeyDown: (event) => {
           if (event.key !== 'Escape') return
           event.preventDefault()
           event.stopPropagation()
           setPreviewTurn(null)
+          setSearchOpen(false)
+          setHistoryOpen(false)
+          setPageSearch(null)
         },
       },
       h('div', {
@@ -1958,7 +2962,7 @@ window.__ModuleLoader__.load({
         onPointerCancel: endPreviewDrag,
       },
         h('span', { className: 'ts-pv-dot' }),
-        h('span', { className: 'ts-pv-title' }, turnName(t, previewItem.turn)),
+        h('span', { className: 'ts-pv-title' }, previewTitle),
         h('button', {
           type: 'button',
           className: `ts-pv-pin${previewPinned ? ' on' : ''}`,
@@ -1976,7 +2980,31 @@ window.__ModuleLoader__.load({
           }),
         ),
         h('div', { className: 'ts-pv-tools' },
-          h('button', { type: 'button', className: 'ts-pv-btn', title: t('preview.smaller'), 'aria-label': t('preview.smaller'), onClick: () => store.set({ fontSize: clamp(settings.fontSize - 1, FONT_MIN, FONT_MAX) }) }, '−'),
+          h('button', {
+            type: 'button',
+            className: `ts-pv-btn ts-pv-find${searchOpen || pageSearch !== null ? ' on' : ''}`,
+            title: t(searchOpen || pageSearch !== null ? 'search.exit' : 'search.find'),
+            'aria-label': t(searchOpen || pageSearch !== null ? 'search.exit' : 'search.find'),
+            'aria-pressed': searchOpen || pageSearch !== null,
+            onClick: () => toggleSearch(),
+          }, h(SearchIcon, { size: 13 })),
+          h('button', {
+            type: 'button',
+            className: 'ts-pv-btn ts-pv-step',
+            title: t('search.previous'),
+            'aria-label': t('search.previous'),
+            disabled: !searchOpen || searchResults.length === 0,
+            onClick: () => stepSearch(-1),
+          }, '▲'),
+          h('button', {
+            type: 'button',
+            className: 'ts-pv-btn ts-pv-step',
+            title: t('search.next'),
+            'aria-label': t('search.next'),
+            disabled: !searchOpen || searchResults.length === 0,
+            onClick: () => stepSearch(1),
+          }, '▼'),
+          h('button', { type: 'button', className: 'ts-pv-btn ts-pv-minus', title: t('preview.smaller'), 'aria-label': t('preview.smaller'), onClick: () => store.set({ fontSize: clamp(settings.fontSize - 1, FONT_MIN, FONT_MAX) }) }, '−'),
           h('span', { className: 'ts-pv-size' }, `${settings.fontSize}`),
           h('button', { type: 'button', className: 'ts-pv-btn', title: t('preview.larger'), 'aria-label': t('preview.larger'), onClick: () => store.set({ fontSize: clamp(settings.fontSize + 1, FONT_MIN, FONT_MAX) }) }, '+'),
           h('button', {
@@ -1991,7 +3019,7 @@ window.__ModuleLoader__.load({
           }, '♪'),
         ),
       ),
-      h('div', { className: 'ts-pv-body' },
+      searchOpen ? searchBody : h('div', { className: 'ts-pv-body' },
         h('div', { className: 'ts-pv-section', style: { '--who': pv.user } },
           h('div', { className: 'ts-pv-who' },
             h('span', { className: 'ts-pv-name' }, userLabel),
@@ -2155,8 +3183,126 @@ window.__ModuleLoader__.load({
           onBlur: cancelResetHold,
         }, t('settings.pinReset')),
       ),
+      h('div', { className: 'ts-set-row' },
+        h('span', { className: 'ts-set-label' }, t('settings.searchHistory')),
+        h('div', { className: 'ts-seg' },
+          h('button', {
+            type: 'button',
+            className: settings.searchHistory === 'remember' ? 'on' : '',
+            'aria-pressed': settings.searchHistory === 'remember',
+            title: t('settings.searchHistoryRememberHint'),
+            onClick: () => {
+              store.set({ searchHistory: 'remember' })
+              showToast(t('settings.searchHistoryEnabled'))
+            },
+          }, t('settings.rememberSearch')),
+          h('button', {
+            type: 'button',
+            className: `${settings.searchHistory === 'clear' ? 'on' : ''}${searchClearArmed ? ' armed' : ''}`,
+            'aria-pressed': settings.searchHistory === 'clear',
+            title: t('settings.searchHistoryClearHint'),
+            'aria-label': t('settings.searchHistoryClearHint'),
+            onContextMenu: (event) => event.preventDefault(),
+            onPointerDown: (event) => {
+              if (event.button !== 0) return
+              event.preventDefault()
+              try { event.currentTarget.setPointerCapture(event.pointerId) } catch { /* ignore */ }
+              startSearchClearHold()
+            },
+            onPointerUp: finishSearchClearHold,
+            onPointerCancel: cancelSearchClearHold,
+            onLostPointerCapture: cancelSearchClearHold,
+            onKeyDown: (event) => {
+              if (event.key !== ' ' && event.key !== 'Enter') return
+              event.preventDefault()
+              if (!event.repeat) startSearchClearHold()
+            },
+            onKeyUp: (event) => {
+              if (event.key !== ' ' && event.key !== 'Enter') return
+              event.preventDefault()
+              finishSearchClearHold()
+            },
+            onBlur: cancelSearchClearHold,
+          }, t('settings.clearSearch')),
+        ),
+      ),
       h('button', { type: 'button', className: 'ts-remove', onClick: () => { if (!openPlugins()) showToast(t('settings.removeHint')) } }, t('settings.remove')),
       )
+
+      let historyMenu = null
+      if (historyOpen && searchOpen && settings.searchHistory === 'remember' && searchHistory.length > 0) {
+        const input = searchInputRef.current
+        const box = input === null ? null : input.getBoundingClientRect()
+        if (box !== null && box.width > 0) {
+          const width = Math.max(190, box.width)
+          const count = Math.min(searchHistory.length, MAX_SEARCH_HISTORY)
+          const height = Math.min(280, count * 29 + 44)
+          const left = clamp(box.left, 8, Math.max(8, window.innerWidth - width - 8))
+          const top = clamp(box.bottom + 4, 8, Math.max(8, window.innerHeight - height - 8))
+          historyMenu = ReactDOM.createPortal(h('div', {
+            ref: historyRef,
+            className: 'ts-search-history',
+            role: 'menu',
+            'aria-label': t('search.historyLabel'),
+            onPointerEnter: () => {
+              previewHoverRef.current = true
+              engagedRef.current = true
+              cancelHide()
+            },
+            onPointerLeave: (event) => {
+              previewHoverRef.current = false
+              if (insidePluginUi(event.relatedTarget)) return
+              engagedRef.current = false
+              if (previewDragRef.current === null) scheduleHide()
+            },
+            style: {
+              left: `${left}px`,
+              top: `${top}px`,
+              width: `${width}px`,
+              '--pv-bg': settings.previewBg,
+              '--pv-ink': pv.ink,
+              '--pv-muted': pv.muted,
+              '--pv-head': pv.head,
+              '--pv-border': pv.border,
+              '--pv-danger': pv.ink === '#101820' ? '#C6283A' : '#FF7A86',
+            },
+          },
+          searchHistory.slice(0, MAX_SEARCH_HISTORY).map(entry => h('div', {
+            key: entry,
+            className: 'ts-history-row',
+            role: 'none',
+          },
+          h('button', {
+            type: 'button',
+            role: 'menuitem',
+            className: 'ts-history-item',
+            title: entry,
+            onMouseDown: (event) => event.preventDefault(),
+            onClick: () => chooseSearchHistory(entry),
+          }, entry),
+          h('button', {
+            type: 'button',
+            role: 'menuitem',
+            className: 'ts-history-delete',
+            title: t('search.removeHistory'),
+            'aria-label': t('search.removeHistory'),
+            onMouseDown: (event) => event.preventDefault(),
+            onClick: (event) => {
+              event.stopPropagation()
+              removeSearchHistoryEntry(entry)
+            },
+          }, '×'),
+          )),
+          h('button', {
+            type: 'button',
+            role: 'menuitem',
+            className: 'ts-history-clear',
+            onMouseDown: (event) => event.preventDefault(),
+            onClick: clearSessionSearchHistory,
+          }, t('search.clearHistory')),
+          ), document.body)
+        }
+      }
 
       return h(React.Fragment, null,
         anchor,
@@ -2172,6 +3318,7 @@ window.__ModuleLoader__.load({
           rail,
           preview,
           settingsCard,
+          historyMenu,
           toastElement,
         ), document.body),
       )
@@ -2203,6 +3350,46 @@ window.__ModuleLoader__.load({
           return () => { localeListeners.delete(listener) }
         }
         const localeSnapshot = () => localeRevision
+        const selectionSearch = { handler: null, clearHistoryHandler: null }
+        let contextMenus
+        try {
+          contextMenus = ctx.get('contextMenus')
+        } catch {
+          contextMenus = undefined
+        }
+        if (contextMenus !== null && contextMenus !== undefined && typeof contextMenus.register === 'function') {
+          ctx.effect(() => contextMenus.register({
+            id: 'dsh-turn-slider.preview-selection-search',
+            target: 'turnSliderPreviewSelection',
+            order: 0,
+            resolve(target) {
+              const value = target && target.value
+              if (value === null || value === undefined || typeof value.text !== 'string' || value.text.trim() === '') return []
+              return [{
+                id: 'dsh-turn-slider.find-selected-text',
+                label: t('search.contextFind'),
+                run: () => { if (typeof selectionSearch.handler === 'function') selectionSearch.handler(value) },
+              }]
+            },
+          }), 'turn-slider selection search')
+          ctx.effect(() => contextMenus.register({
+            id: 'dsh-turn-slider.search-input-history',
+            target: 'turnSliderSearchInput',
+            order: 0,
+            resolve(target) {
+              const value = target && target.value
+              if (value === null || value === undefined || typeof value.sessionId !== 'string') return []
+              return [{
+                id: 'dsh-turn-slider.clear-session-search-history',
+                label: t('search.clearHistory'),
+                danger: true,
+                run: () => {
+                  if (typeof selectionSearch.clearHistoryHandler === 'function') selectionSearch.clearHistoryHandler(value)
+                },
+              }]
+            },
+          }), 'turn-slider search input history')
+        }
         const openPlugins = () => {
           try {
             const layout = ctx.get('layout')
@@ -2227,6 +3414,8 @@ window.__ModuleLoader__.load({
           openPlugins,
           localeSubscribe,
           localeSnapshot,
+          contextMenus,
+          selectionSearch,
         })))
       },
     }
