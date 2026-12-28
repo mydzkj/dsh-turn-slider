@@ -6,7 +6,7 @@
 >
 > **非官方社区插件。** 本项目由个人独立开发，与 DeepSeek 官方无隶属、认可或赞助关系；“DeepSeek”和“DSH”仅用于说明兼容性。
 
-简称 **Turn Slider**，开源产品名 **DSH Turn Slider**。仓库：**[dsh-turn-slider](https://github.com/mydzkj/dsh-turn-slider)**。
+简称 **Turn Slider**，公开产品名 **DSH Turn Slider**。仓库：**[dsh-turn-slider](https://github.com/mydzkj/dsh-turn-slider)**。
 
 DeepSeek Harness 对话窗口旁的一条纤细磁吸滑杆：每一轮一个彩色刻度，可拖动的放大镜显示并直达轮次序号，稍候出现双方预览，支持键盘导航，每次越过刻度还有一声轻响。
 
@@ -67,7 +67,7 @@ DSH 从**本地插件目录**安装本插件；**插件 → 添加插件**不接
 
 ## 许可
 
-本项目基于 [MIT 许可证](LICENSE) 开源。
+本项目以 [MIT + No Capture License (MITNC-1.1)](LICENSE) 提供源码，`SPDX-License-Identifier: LicenseRef-MITNC-1.1`。该许可证**不是 OSI 认可的开源许可证**，属于 source-available；`NC` 表示 **No Capture**，不是 NonCommercial。许可证权威原文见 [the-shop/mitnc v1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)；本仓库副本仅替换了版权持有人一行。
 
 ## 隐私
 

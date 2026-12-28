@@ -6,7 +6,7 @@
 >
 > **非官方社区插件。** 本项目由个人独立开发，与 DeepSeek 官方无隶属、认可或赞助关系；“DeepSeek”和“DSH”仅用于说明兼容性。
 
-Short name: **Turn Slider**. Open-source product name: **DSH Turn Slider**. Repository: **[dsh-turn-slider](https://github.com/mydzkj/dsh-turn-slider)**.
+Short name: **Turn Slider**. Public product name: **DSH Turn Slider**. Repository: **[dsh-turn-slider](https://github.com/mydzkj/dsh-turn-slider)**.
 
 A slim, magnetic rail for the DeepSeek Harness conversation: one colored tick per turn, a draggable magnifier that shows and jumps to a turn number, a delayed preview of both speakers, keyboard navigation and a short tech tick for every crossing.
 
@@ -68,7 +68,7 @@ Clone the repository or use a local checkout, then add that directory with **Plu
 
 ## License
 
-This project is open source under the [MIT License](LICENSE).
+This project is source-available under the [MIT + No Capture License (MITNC-1.1)](LICENSE), with `SPDX-License-Identifier: LicenseRef-MITNC-1.1`. It is **not OSI-approved open source**. `NC` stands for **No Capture**, not NonCommercial. The authoritative text is [the-shop/mitnc v1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE); the copy in this repository only changes the copyright holder line.
 
 ## Privacy
 
